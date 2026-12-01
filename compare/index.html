@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>BROKIT 번역 검수 · 국문/繁中 비교</title>
+<style>*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:"Malgun Gothic","Microsoft JhengHei",system-ui,sans-serif;background:#2b1f1e;color:#fff;display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:10px 16px;background:#462A28;font-size:14px}.bar b{font-size:15px}.bar select{font:inherit;padding:6px 8px;background:#fff;color:#2b1f1e;border:0}.bar label{display:flex;gap:6px;align-items:center}.bar a{color:#FFD2C8}
+.cols{flex:1;display:flex;min-height:0}.col{flex:1;min-width:0;display:flex;flex-direction:column;border-left:1px solid #5b4745}.col h2{margin:0;padding:6px 12px;font-size:13px;font-weight:600;background:#3a2826}.vp{flex:1;position:relative;overflow:hidden;background:#fff}
+iframe{position:absolute;left:0;top:0;border:0;width:1440px;transform-origin:0 0;background:#fff}
+@media (max-width:900px){.cols{flex-direction:column}}</style></head><body>
+<div class="bar"><b>BROKIT 번역 검수 비교</b><label>페이지 <select id="pg"><option value="">메인 / 首頁</option><option value="artists">원장 소개 / 院長介紹</option><option value="lips">입술 / 唇部</option><option value="hairline">헤어라인 / 髮際線</option><option value="brows">눈썹 / 眉毛</option><option value="eyeliner">아이라인 / 眼線</option><option value="eye-shading">눈매·음영 / 眼型·陰影</option><option value="smp">SMP 두피 / 頭皮</option><option value="lash">속눈썹 펌 / 睫毛燙</option><option value="beauty-mark">점 문신 / 點痣</option><option value="gallery">전후 사진 / 術前術後</option><option value="price">가격 / 價格</option><option value="visit">예약 안내 / 預約須知</option><option value="column">칼럼 / 專欄</option><option value="channels">채널 안내 / 諮詢管道</option></select></label><label><input type="checkbox" id="sync" checked> 스크롤 동기화</label><span>원문 <a id="lk" target="_blank" rel="noopener">한국어 열기</a> · <a id="lz" target="_blank" rel="noopener">繁體中文 열기</a></span></div>
+<div class="cols"><div class="col"><h2>한국어 (원문)</h2><div class="vp" id="vk"><iframe id="fk" title="Korean"></iframe></div></div><div class="col"><h2>繁體中文 (번역 · 검수 대상)</h2><div class="vp" id="vz"><iframe id="fz" title="zh-TW"></iframe></div></div></div>
+<script>(function(){var B="/brokit-tw-review",pg=document.getElementById('pg'),fk=document.getElementById('fk'),fz=document.getElementById('fz'),vk=document.getElementById('vk'),vz=document.getElementById('vz'),sy=document.getElementById('sync');
+function url(l,p){return B+'/'+l+'/'+(p?p+'/':'')+'?intro=0';}
+function fit(){[[vk,fk],[vz,fz]].forEach(function(a){var v=a[0],f=a[1],s=v.clientWidth/1440;f.style.transform='scale('+s+')';f.style.height=(v.clientHeight/s)+'px';});}
+function load(){var p=pg.value;fk.src=url('ko',p);fz.src=url('zh-tw',p);document.getElementById('lk').href=url('ko',p);document.getElementById('lz').href=url('zh-tw',p);location.hash=p||'main';}
+pg.addEventListener('change',load);window.addEventListener('resize',fit);
+var lock=0;function ratio(w){var d=w.document.documentElement;return d.scrollTop/Math.max(1,d.scrollHeight-w.innerHeight);}
+function setR(w,r){var d=w.document.documentElement;d.scrollTop=r*Math.max(1,d.scrollHeight-w.innerHeight);}
+function bind(a,b){try{a.contentWindow.addEventListener('scroll',function(){if(!sy.checked||lock)return;lock=1;try{setR(b.contentWindow,ratio(a.contentWindow));}catch(e){}requestAnimationFrame(function(){lock=0;});},{passive:true});}catch(e){}}
+fk.addEventListener('load',function(){fit();bind(fk,fz);});fz.addEventListener('load',function(){fit();bind(fz,fk);});
+var h=decodeURIComponent((location.hash||'').slice(1));if(h&&h!=='main'){for(var i=0;i<pg.options.length;i++)if(pg.options[i].value===h)pg.selectedIndex=i;}
+fit();load();})();</script></body></html>
