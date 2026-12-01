@@ -1029,6 +1029,102 @@ main:has(>.mhero)>.mhero.cov .grid .gt{animation-play-state:paused!important}
 /* 모바일 전후 사진: 높이 축소(각 이미지 300:150 → 카드 이미지 영역 약 300px) */
 @media (max-width:767px){.ba .bcard .im img:not(.bw img){aspect-ratio:300/150}.bcard .bw{aspect-ratio:300/150}}
 
+/* ===== 모바일 레이아웃 정리 v2 (max-width:767px 전용 — PC 영향 없음) =====
+ * 목표: 크고 답답해 보이던 요소 축소, 텍스트 위계/간격 재조정, 고정 UI 크기·Safe Area 대응 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:767px){
+ /* 기본 텍스트: 줄간격·자간 정돈 */
+ body{font-size:15px;line-height:1.6}
+ p{line-height:1.62}
+
+ /* 헤더 */
+ .hdr{height:56px}
+ .hdr .logo img{width:108px;height:auto}
+ .burger{width:44px;height:44px}
+ .hero{padding-top:56px}
+ .mhero .wrap{padding-top:56px}
+
+ /* 섹션 공통 헤더(영문/국문/설명) 위계 */
+ .band{padding:44px 0}
+ .sec-head .lab{font-size:12px;letter-spacing:.14em}
+ .sec-head .en,.welcome h2.en,.serv h2.en,.ba h2.en,.rev h2.en,.inl h2.en{font-size:30px;line-height:1.12}
+ .sec-head .ko{font-size:18px;margin-top:8px}
+ .sec-head .desc{font-size:14px;line-height:1.6;margin-top:8px}
+ .welcome .k1{font-size:20px;margin-top:10px}
+ .welcome .sub{font-size:14px;line-height:1.6;margin-top:12px}
+ .ba .k,.rev .k,.inl .k{font-size:20px}
+
+ /* Welcome */
+ .wrows{margin-top:24px;gap:26px}
+ .wrow h3{font-size:20px}
+ .wrow p{font-size:14px;line-height:1.6;margin-top:8px}
+ .wrow .pn{font-size:22px;margin-bottom:6px}
+
+ /* Services: 탭 2행 구조 유지 + 간격 축소 */
+ .msv{margin-top:20px}
+ .mgrid{gap:5px}
+ .mc{min-height:42px;padding:4px 2px}
+ .mc b{font-size:13px}
+ .mpanel{margin-top:16px}
+ .mp .pi{aspect-ratio:350/190}
+ .mp .padd{padding:16px 0 0}
+ .mp .padd h3{font-size:28px}
+ .mp .padd span{font-size:15px;margin-top:2px}
+ .mp .pd{font-size:14px;line-height:1.6;margin-top:10px}
+ .mp .ps{font-size:12.5px;margin-top:6px}
+ .mp .pp{font-size:22px;margin-top:10px}
+ .mp .btn-l{min-height:48px;padding:12px 20px;margin-top:14px;font-size:14px}
+
+ /* Before & After */
+ .ba .bcard .cp{padding:12px 12px 16px}
+
+ /* Reviews */
+ .rc{padding:18px 18px 16px}
+ .rrow{gap:8px 16px}
+ .rrow .rpause,.rrow .rglink{font-size:13px}
+ .rvnote{font-size:12px}
+
+ /* FAQ */
+ .faq .big{font-size:38px}
+ .faq h2{font-size:22px}
+ .acc-q{font-size:16px;padding:16px 4px}
+ .acc-a,.acc-a p{font-size:14px;line-height:1.65}
+
+ /* 가격표/상세 공통 */
+ .prow{padding:14px 0}
+ .prow .nm{font-size:18px}
+ .prow .ds{font-size:14px}
+ .prow .val{font-size:20px}
+ .crow .c{min-height:84px;font-size:18px}
+ .crow .s h3{font-size:19px}
+ .crow .s p{font-size:14px}
+ .steps{gap:16px 14px;margin-top:24px}
+
+ /* CTA 밴드 */
+ .cta{padding:44px 0}
+ .cta .en,.brandband .en{font-size:34px}
+ .cta .ko,.brandband .ko{font-size:22px;margin-top:10px}
+ .cta p,.brandband p{font-size:14px}
+ .btn-cta{padding:16px;font-size:16px;margin-top:20px}
+
+ /* 고정 UI: 하단 CTA / 플로팅 버튼 / Safe Area */
+ .mbar{height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);font-size:15px}
+ .mq .fab,.mtop{width:44px;height:44px;right:max(12px,env(safe-area-inset-right,0px))}
+ .mtop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ .mq .fab{bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+ .mq .lst{bottom:calc(184px + env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px))}
+ .mq .lst span{font-size:14px;padding:7px 12px}
+ .mq .lst .ic{width:40px;height:40px}
+ body{padding-bottom:env(safe-area-inset-bottom,0px)}
+ .ftr{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:374px){
+ .sec-head .en,.welcome h2.en,.serv h2.en,.ba h2.en,.rev h2.en,.inl h2.en{font-size:27px}
+ .faq .big{font-size:34px}
+ .cta .en,.brandband .en{font-size:30px}
+ .mc b{font-size:12px}
+}
+
 /* BROKIT Motion Module v1 — CSS (JS가 html.m-on을 붙일 때만 초기 상태가 적용됨. reduced-motion/JS 실패 시 모두 보이는 상태) */
 :root{--m-expo:cubic-bezier(.16,1,.3,1);--m-out:cubic-bezier(.22,1,.36,1);--m-io:cubic-bezier(.65,0,.35,1);--m-dist:28px;--m-t:1}
 @media (max-width:767px){:root{--m-dist:18px;--m-t:.8}}
