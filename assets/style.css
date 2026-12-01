@@ -1124,6 +1124,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .cta .en,.brandband .en{font-size:30px}
  .mc b{font-size:12px}
 }
+/* 전후 사진 더 보기 박스: 화면 너비 전체로(430px 등 넓은 화면에서 좌측으로 치우치지 않게) */
+@media (max-width:767px){.btn-line{max-width:none;width:100%;padding:14px 20px;min-height:48px;font-size:15px;margin-top:20px}}
 
 /* BROKIT Motion Module v1 — CSS (JS가 html.m-on을 붙일 때만 초기 상태가 적용됨. reduced-motion/JS 실패 시 모두 보이는 상태) */
 :root{--m-expo:cubic-bezier(.16,1,.3,1);--m-out:cubic-bezier(.22,1,.36,1);--m-io:cubic-bezier(.65,0,.35,1);--m-dist:28px;--m-t:1}
