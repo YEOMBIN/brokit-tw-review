@@ -101,7 +101,7 @@ var mn=$('.menu');$$('[data-menu]').forEach(function(b){b.addEventListener('clic
 var mq=$('.mq');if(mq){var fab=$('.fab',mq),scrim=$('.scrim',mq);var tg=function(f){var o=(f===undefined)?!mq.classList.contains('open'):f;mq.classList.toggle('open',o);$('.p',fab).style.display=o?'none':'block';$('.x',fab).style.display=o?'block':'none';};
   fab.addEventListener('click',function(){tg()});scrim.addEventListener('click',function(){tg(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')tg(false)});}
 $$('[data-top]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});});});
-var bar=$('.mbar');if(bar){var onS=function(){bar.classList.toggle('show',window.scrollY>(window.innerHeight*0.6));};window.addEventListener('scroll',onS,{passive:true});onS();}
+var bar=$('.mbar');if(bar){var onS=function(){var on=window.scrollY>(window.innerHeight*0.6);bar.classList.toggle('show',on);document.documentElement.classList.toggle('mbar-on',on);};window.addEventListener('scroll',onS,{passive:true});onS();}
 /* ---------- 가격 점프 내비: 현재 위치 하단 2px 선 ---------- */
 var jl=$$('.jump a');if(jl.length&&'IntersectionObserver' in window){var secs=jl.map(function(a){return $(a.getAttribute('href'))}).filter(Boolean);
   var spy=function(){var y=window.scrollY+150,cur=0;secs.forEach(function(s,i){if(s.offsetTop<=y)cur=i;});jl.forEach(function(a,i){a.classList.toggle('on',i===cur)});};window.addEventListener('scroll',spy,{passive:true});spy();}
