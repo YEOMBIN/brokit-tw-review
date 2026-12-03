@@ -1028,6 +1028,64 @@ main:has(>.mhero)>.mhero.cov .grid .gt{animation-play-state:paused!important}
 .chc .rg img[src*="icon-globe"]{filter:brightness(0) saturate(100%);opacity:.8;border-radius:0;clip-path:none}
 /* 모바일 전후 사진: 높이 축소(각 이미지 300:150 → 카드 이미지 영역 약 300px) */
 @media (max-width:767px){.ba .bcard .im img:not(.bw img){aspect-ratio:300/150}.bcard .bw{aspect-ratio:300/150}}
+/* ===== 셀럽(인플루언서) 리뷰 ===== */
+.cvis[hidden]{display:none}
+.rev.is-celeb .wrap>.rrail,.rev.is-celeb .wrap>.rrow,.rev.is-celeb .wrap>.rvnote,.rev.is-celeb .wrap>.rglink{display:none}
+.crail{align-items:stretch}
+.cc{flex:0 0 400px;width:400px;display:flex;flex-direction:column;background:rgba(255,255,255,.08);border:1px solid transparent;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background-color .35s,transform .5s cubic-bezier(.22,1,.36,1)}
+.cc:hover{background:rgba(255,255,255,.13)}
+.cc:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.cph{aspect-ratio:10/7;overflow:hidden;background:#3a2826}
+.cph img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+.cbd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px 24px;flex:1}
+.cnm{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cnm b{font-size:20px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.chd{font-size:15px;opacity:.85;overflow-wrap:anywhere}
+.cfl{font-size:13px;opacity:.65}.cfl i{font-style:normal}
+.cth{width:72px;height:72px;flex:none;object-fit:cover;border-radius:50%;clip-path:circle(50%);background:#fff;-webkit-user-drag:none}
+.cvnote{margin-top:16px}
+/* 확대 모달 */
+.cvm{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:24px;background:rgba(30,18,17,0);transition:background-color .35s ease}
+.cvm[hidden]{display:none}.cvm.on{background:rgba(30,18,17,.82)}
+.cvb{position:relative;background:#FBEEE9;color:#2F2B29;width:min(640px,100%);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);padding:18px 18px 84px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.35);opacity:0;transform:scale(.94) translateY(12px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.cvm.on .cvb{opacity:1;transform:none}
+.cvimg{flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;background:#fff;overscroll-behavior:contain}
+.cvimg img{max-width:100%;height:auto;max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);width:auto;object-fit:contain;display:block}
+.cvimg.sl-n{animation:rvsn .45s cubic-bezier(.22,1,.36,1)}.cvimg.sl-p{animation:rvsp .45s cubic-bezier(.22,1,.36,1)}
+.cvcap{display:flex;flex-direction:column;gap:2px;padding-right:56px}.cvcap b{font-size:17px;font-weight:600}.cvcap span{font-size:14px;color:#6b5b58}
+.cvn{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-family:var(--en);font-size:16px;color:var(--wine);letter-spacing:.06em}
+.cvclose{position:absolute;right:8px;bottom:14px;top:auto;width:48px;height:48px;display:grid;place-items:center;color:var(--wine)}
+.cvclose svg,.cvp svg,.cvnx svg{width:22px;height:22px}
+.cvp,.cvnx{position:absolute;bottom:18px;width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(70,42,40,.5);color:var(--wine);transition:background-color .3s,color .3s}
+.cvp{left:18px}.cvnx{left:74px}
+.cvp:hover,.cvnx:hover,.cvclose:hover{background:var(--accent);color:#fff}
+.cvclose:focus-visible,.cvp:focus-visible,.cvnx:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:1100px){.cvp,.cvnx{bottom:50%;transform:translateY(50%);width:64px;height:64px;border-radius:50%;background:#FBEEE9;border-color:transparent}.cvp{left:-96px}.cvnx{left:auto;right:-96px}}
+@media (max-width:767px){.cc{flex:0 0 300px;width:300px}.cbd{padding:16px 16px 18px}.cnm b{font-size:18px}.chd{font-size:14px}.cth{width:60px;height:60px}.cvm{padding:12px}.cvb{padding:12px 12px 80px}.cvimg img{max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px)}}
+@media (prefers-reduced-motion:reduce){.cc,.cvb,.cvm{transition:none}.cvimg.sl-n,.cvimg.sl-p{animation:none}}
+
+/* HERO 업종 안내 문구 */
+.mhero .kd{margin-top:22px;font-size:18px;font-weight:400;letter-spacing:-.02em;color:rgba(255,255,255,.82)}
+@media (max-width:767px){.mhero .kd{margin-top:12px;font-size:14px;line-height:1.5}}
+
+.mhero .kd{max-width:760px;line-height:1.6}
+@media (max-width:767px){.mhero .kd{max-width:none;font-size:14px;line-height:1.55}}
+
+/* 셀럽 카드 v2: 기본=인플루언서 사진, 호버=SNS 계정 화면 / 팔로워 강조 */
+.cph{position:relative}
+.cph .cp2{position:absolute;inset:0;opacity:0;transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.cc:hover .cp2{opacity:1}}
+.cc:focus-visible .cp2{opacity:1}
+.cnm{gap:3px}
+.cnm b{font-size:22px;font-weight:700}
+.crl{font-size:14px;color:var(--coral)}
+.chd{font-size:14px}
+.cfl{display:flex;align-items:baseline;gap:8px;margin-top:8px;opacity:1}
+.cfl i{font-size:13px;font-style:normal;opacity:.75}
+.cfl strong{font-family:var(--en);font-size:34px;line-height:1;font-weight:500;letter-spacing:-.01em;color:#fff}
+@media (max-width:767px){.cnm b{font-size:19px}.cfl strong{font-size:28px}.cfl{margin-top:6px}}
+.cfl strong{font-family:inherit;font-weight:700;font-size:32px;letter-spacing:-.02em}
+@media (max-width:767px){.cfl strong{font-size:26px}}
 
 /* ===== 모바일 레이아웃 정리 v2 (max-width:767px 전용 — PC 영향 없음) =====
  * 목표: 크고 답답해 보이던 요소 축소, 텍스트 위계/간격 재조정, 고정 UI 크기·Safe Area 대응 */
