@@ -96,8 +96,8 @@ $$('.ash').forEach(function(b){b.addEventListener('click',function(){var it=b.pa
 })();
 /* ---------- 셀럽(인플루언서) 리뷰: 자동 롤링 + 이미지 확대 모달 + 좌우 탐색 ---------- */
 (function(){var rail=$('.crail');if(!rail)return;var cards=$$('.cc',rail);if(!cards.length)return;
- var BASE='/brokit-tw-review/assets/01_메인/셀럽/',seq=[];
- cards.forEach(function(c,ci){var n=c.getAttribute('data-n'),k=+c.getAttribute('data-full')||1;for(var j=1;j<=k;j++)seq.push({ci:ci,src:BASE+'celeb-'+n+'-full-'+j+'.webp',j:j,k:k});c.setAttribute('aria-label',$('.cnm b',c).textContent+' 放大查看圖片');});
+ var BASE='/brokit-tw-review/assets/01_메인/셀럽/',seq=[],ver=rail.getAttribute('data-v')||'';
+ cards.forEach(function(c,ci){var n=c.getAttribute('data-n'),k=+c.getAttribute('data-full')||1;for(var j=1;j<=k;j++)seq.push({ci:ci,src:BASE+'celeb-'+n+'-full-'+j+'.webp'+(ver?'?v='+ver:''),j:j,k:k});c.setAttribute('aria-label',$('.cnm b',c).textContent+' 放大查看圖片');});
  var MO=false,RST=false,inited=false,modal,mi=0,opener,inerted=[];
  var first=function(ci){for(var i=0;i<seq.length;i++)if(seq[i].ci===ci)return i;return 0;};
  var fill=function(i,dir){var s=seq[i],c=cards[s.ci],img=$('.cvimg img',modal),body=$('.cvimg',modal);img.src=s.src;img.alt=$('.cnm b',c).textContent;$('.cvcap b',modal).textContent=$('.cnm b',c).textContent;$('.cvcap span',modal).textContent=$('.chd',c).textContent;$('.cvn',modal).textContent=('0'+(i+1)).slice(-2)+' / '+('0'+seq.length).slice(-2);body.scrollTop=0;
